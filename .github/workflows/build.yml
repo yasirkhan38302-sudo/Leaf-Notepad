@@ -26,6 +26,11 @@ jobs:
       - name: Create Android project
         run: npx cap add android
 
+      - name: Add Vault plugin
+        run: |
+          mkdir -p android/app/src/main/java/com/yasir/leafnotepad
+          cp native/VaultPlugin.java native/MainActivity.java android/app/src/main/java/com/yasir/leafnotepad/
+
       - name: Copy web files
         run: npx cap sync android
 
