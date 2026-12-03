@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Leaf Notepad</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- SCREEN 1: Notes list -->
+<section id="notes" class="screen active">
+  <header>
+    <h1>Leaf Notepad</h1>
+    <button id="menuBtn" class="icon" aria-label="Menu">&#8942;</button>
+    <div id="menu" class="menu hidden">
+      <button id="openSettings">Settings</button>
+    </div>
+  </header>
+  <main id="noteList"></main>
+  <button id="addNote" class="fab" aria-label="New note">+</button>
+</section>
+
+<!-- SCREEN 2: Note editor -->
+<section id="editor" class="screen">
+  <header>
+    <button class="icon" id="editorBack" aria-label="Back">&#8592;</button>
+    <h1>Note</h1>
+    <button id="deleteNote" class="text-btn">Delete</button>
+  </header>
+  <main class="edit">
+    <input id="noteTitle" placeholder="Title" maxlength="80">
+    <textarea id="noteBody" placeholder="Start writing..."></textarea>
+  </main>
+</section>
+
+<!-- SCREEN 3: Settings -->
+<section id="settings" class="screen">
+  <header>
+    <button class="icon" id="settingsBack" aria-label="Back">&#8592;</button>
+    <h1>Settings</h1>
+  </header>
+  <main class="settings-body">
+    <p class="credit">This notepad was made by<br><strong>Muhammad Yasir Naqshbandi</strong></p>
+    <button id="chamberBtn" class="chamber">&#1582;&#1601;&#1740;&#1729; &#1670;&#1740;&#1605;&#1576;&#1585;</button>
+  </main>
+</section>
+
+<!-- SCREEN 4: Password -->
+<section id="lock" class="screen">
+  <header>
+    <button class="icon" id="lockBack" aria-label="Back">&#8592;</button>
+    <h1>Password</h1>
+  </header>
+  <main class="lock-body">
+    <input id="pw" type="password" inputmode="numeric" placeholder="Enter password" autocomplete="off">
+    <button id="pwOk" class="primary">Open</button>
+    <p id="pwErr" class="err"></p>
+  </main>
+</section>
+
+<!-- SCREEN 5: Vault (images will be added in Step 2) -->
+<section id="vault" class="screen">
+  <header>
+    <button class="icon" id="vaultBack" aria-label="Lock and go back">&#8592;</button>
+    <h1>Vault</h1>
+  </header>
+  <main class="vault-body">
+    <p class="empty">Vault is open.<br>Image import comes in the next step.</p>
+  </main>
+</section>
+
+<script src="app.js"></script>
+</body>
+</html>
