@@ -90,14 +90,67 @@ $("chamberBtn").onclick = () => { $("pw").value = ""; $("pwErr").textContent = "
 $("lockBack").onclick = () => show("settings");
 async function tryOpen() {
   const h = await sha256($("pw").value);
-  if (h === PW_HASH) { $("pw").value = ""; show("vault"); }
+  if (h === PW_HASH) { $("pw").value = ""; show("vault"); loadGrid(); }
   else { $("pwErr").textContent = "Wrong password. Try again."; $("pw").value = ""; }
 }
 $("pwOk").onclick = tryOpen;
 $("pw").addEventListener("keydown", (e) => { if (e.key === "Enter") tryOpen(); });
 
+
+
 // ---------- vault ----------
-$("vaultBack").onclick = () => show("notes"); // leaves vault, back to notes (locked again)
+const Vault = window.Capacitor && Capacitor.Plugins ? Capacitor.Plugins.Vault : null;
+let openId = null;
+
+async function loadGrid() {
+  const g = $("grid"); g.innerHTML = "";
+  if (!Vault) {
+    $("vEmpty").innerHTML = "Vault works only inside the installed app.";
+    $("vEmpty").classList.remove("hidden"); return;
+  }
+  let ids = [];
+  try { ids = (await Vault.list()).ids; } catch (e) {}
+  $("vEmpty").innerHTML = "No images yet.<br>Tap Import.";
+  $("vEmpty").classList.toggle("hidden", ids.length > 0);
+  ids.forEach((id) => {
+    const im = document.createElement("img");
+    im.className = "thumb";
+    im.onclick = () => openImage(id);
+    g.appendChild(im);
+    Vault.thumb({ id }).then((r) => { im.src = "data:image/jpeg;base64," + r.data; }).catch(() => {});
+  });
+}
+async function openImage(id) {
+  openId = id;
+  $("vImg").removeAttribute("src");
+  $("viewer").classList.remove("hidden");
+  try { const r = await Vault.full({ id }); $("vImg").src = "data:image/jpeg;base64," + r.data; }
+  catch (e) { alert("Could not open image."); closeViewer(); }
+}
+function closeViewer() {
+  $("viewer").classList.add("hidden");
+  $("vImg").removeAttribute("src");
+  openId = null;
+}
+$("vClose").onclick = closeViewer;
+$("vDel").onclick = async () => {
+  if (openId && confirm("Delete this image from the Vault?")) {
+    await Vault.remove({ id: openId });
+    closeViewer(); loadGrid();
+  }
+};
+$("importBtn").onclick = async () => {
+  if (!Vault) return;
+  $("busy").classList.remove("hidden");
+  try {
+    const r = await Vault.pickImages();
+    if (r.imported && !r.originalsDeleted)
+      alert("Copied to the Vault, but the originals are still in Gallery. Delete them manually.");
+  } catch (e) { alert("Import failed."); }
+  $("busy").classList.add("hidden");
+  loadGrid();
+};
+$("vaultBack").onclick = () => { closeViewer(); $("grid").innerHTML = ""; show("notes"); };
 
 // ---------- start ----------
 load();
