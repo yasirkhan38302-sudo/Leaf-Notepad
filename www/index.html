@@ -66,8 +66,15 @@
     <h1>Vault</h1>
   </header>
   <main class="vault-body">
-    <p class="empty">Vault is open.<br>Image import comes in the next step.</p>
+    <div id="grid" class="grid"></div>
+    <p id="vEmpty" class="empty hidden">No images yet.<br>Tap Import.</p>
   </main>
+  <button id="importBtn" class="primary import">Import images</button>
+  <div id="viewer" class="viewer hidden">
+    <div class="vbar"><button id="vClose" class="icon" aria-label="Close">&#8592;</button><button id="vDel" class="text-btn">Delete</button></div>
+    <img id="vImg" alt="">
+  </div>
+  <div id="busy" class="busy hidden">Importing... please wait</div>
 </section>
 
 <script src="app.js"></script>
